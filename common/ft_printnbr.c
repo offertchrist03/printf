@@ -6,11 +6,11 @@
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 12:40:48 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/03 14:54:42 by mahendri         ###   ########.fr       */
+/*   Updated: 2026/02/03 20:57:03 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ft_printf.h"
+#include "../src/ft_printf.h"
 
 int	ft_printnbr(long int num, int fd)
 {

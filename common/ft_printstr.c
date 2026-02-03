@@ -6,11 +6,11 @@
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 12:37:45 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/03 15:37:18 by mahendri         ###   ########.fr       */
+/*   Updated: 2026/02/03 20:57:03 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ft_printf.h"
+#include "../src/ft_printf.h"
 
 int	ft_printstr(char *s, int fd)
 {
@@ -20,7 +20,7 @@ int	ft_printstr(char *s, int fd)
 
 	count = 0;
 	if (!s)
-		return (count);
+		return (ft_printstr("(null)", fd));
 	i = 0;
 	len = ft_strlen((const char *)s);
 	while (i < len)

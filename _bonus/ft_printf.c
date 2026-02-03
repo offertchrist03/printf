@@ -6,47 +6,50 @@
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 10:32:03 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/03 16:22:26 by mahendri         ###   ########.fr       */
+/*   Updated: 2026/02/03 20:14:39 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include "libft/libft.h"
 
 static int	in_set(char c)
 {
-	const char	set[30] = "csdiuxXpf";
+	const char	set[] = "csdiuxXp%";
 	int			i;
 
 	i = 0;
 	while (set[i])
 	{
-		if (set[i] == c || set[i] == '%')
+		if (set[i] == c)
 			return (1);
 		i++;
 	}
 	return (0);
 }
 
-static int	count_params(const char *str)
+static int	do_printf(const char *format, int format_i, va_list	format_arg)
 {
 	int	count;
-	int	i;
 
 	count = 0;
-	if (!str)
-		return (count);
-	i = 0;
-	while (str[i])
+	while (format[format_i])
 	{
-		if (str[i] == '%' && str[i + 1] && in_set(str[i + 1]))
+		if (format[format_i] == '%')
 		{
-			i++;
-			count++;
+			if (format[format_i + 1] && in_set(format[format_i + 1]))
+			{
+				count += handle_format(format[format_i + 1], format_arg);
+				format_i += 2;
+				continue ;
+			}
+			else
+			{
+				va_end(format_arg);
+				return (-1);
+			}
 		}
-		else
-			break ;
-		i++;
+		count += ft_printchar(format[format_i], 1);
+		format_i++;
 	}
 	return (count);
 }
@@ -54,32 +57,15 @@ static int	count_params(const char *str)
 int	ft_printf(const char *format, ...)
 {
 	int		format_i;
-	int		format_len;
-	int		output_num;
+	int		count;
 	va_list	format_arg;
-	int		count_arg;
 
 	format_i = 0;
-	output_num = 0;
-	format_len = (int)ft_strlen(format);
-	count_arg = count_params(format);
+	count = 0;
 	va_start(format_arg, format);
-	while (format[format_i] != '\0' && format_i < format_len)
-	{
-		if (format[format_i] == '%')
-		{
-			if (format[format_i + 1] && in_set(format[format_i + 1]))
-			{
-				output_num += handle_format(format[format_i + 1], format_arg);
-				format_i += 2;
-			}
-			else
-				return (output_num);
-		}
-		else
-			output_num += ft_printchar(format[format_i], 1);
-		format_i++;
-	}
+	count += do_printf(format, format_i, format_arg);
+	if (count == -1)
+		return (-1);
 	va_end(format_arg);
-	return (output_num);
+	return (count);
 }

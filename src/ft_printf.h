@@ -1,20 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putchar_fd.c                                    :+:      :+:    :+:   */
+/*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/01/24 10:23:06 by mahendri          #+#    #+#             */
-/*   Updated: 2026/01/30 15:03:04 by mahendri         ###   ########.fr       */
+/*   Created: 2026/02/03 10:53:08 by mahendri          #+#    #+#             */
+/*   Updated: 2026/02/03 20:54:53 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#ifndef FT_PRINTF_H
+# define FT_PRINTF_H
 
-void	ft_putchar_fd(char c, int fd)
-{
-	if (!c)
-		return ;
-	write(fd, &c, 1);
-}
+# include "../common/common.h"
+# include "../libft/libft.h"
+# include "../utils/utils.h"
+# include <stdarg.h>
+
+int	ft_printf(const char *format, ...);
+int	handle_format(char specifer, va_list args);
+
+#endif

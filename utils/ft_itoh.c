@@ -6,7 +6,7 @@
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 12:45:57 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/03 15:04:05 by mahendri         ###   ########.fr       */
+/*   Updated: 2026/02/03 20:58:26 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static int	hex_length(unsigned long num)
 	count = 1;
 	while (num >= 16)
 	{
-		num = (unsigned int)num / 16;
+		num = num / 16;
 		count++;
 	}
 	return (count);
