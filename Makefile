@@ -1,34 +1,73 @@
-NAME 		= libftprintf.a
-CC 			= cc
-FLAGS 		= -Wall -Werror -Wextra
-SRCS 		= ft_printf.c \
-				common/ft_printhex.c common/ft_printnbr.c common/ft_printnbr_unsigned.c common/ft_printstr.c common/ft_printptr.c common/ft_printchar.c \
-				utils/utils.c utils/ft_itoh.c
-OBJS		= $(SRCS:.c=.o)
-HEAD		= ft_printf.h
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: lordoffert                                    +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#                                                                              #
+# **************************************************************************** #
 
-LIBFT_DIR	= libft
-LIBFT		= $(LIBFT_DIR)/libft.a
+NAME        = libftprintf.a
 
-all : $(LIBFT) $(NAME)
+CC          = cc
+CFLAGS      = -Wall -Wextra -Werror
 
-$(LIBFT) :
-	@make -C $(LIBFT_DIR)/
+AR          = ar rcs
+RM          = rm -f
 
-$(NAME) : $(OBJS)
-	ar rcs $(NAME) $(OBJS)
+LIBFT_DIR   = libft
+LIBFT       = $(LIBFT_DIR)/libft.a
 
-%.o : %.c $(HEAD)
-	$(CC) $(FLAGS) $(LIBFT) -c $< -o $@
+INCLUDES    = -I. -Ilibft -Icommon -Iutils
 
-clean :
-	rm -rf $(OBJS)
-	@make clean -C $(LIBFT_DIR)/
+# ===================== SOURCES ===================== #
 
-fclean : clean
-	rm -rf $(NAME)
-	@make fclean -C $(LIBFT_DIR)/
+SRC_CORE = \
+	ft_printf.c \
+	handle_format.c
 
-re : fclean all
+SRC_COMMON = \
+	common/ft_printchar.c \
+	common/ft_printstr.c \
+	common/ft_printnbr.c \
+	common/ft_printnbr_unsigned.c \
+	common/ft_printhex.c \
+	common/ft_printptr.c
+
+SRC_UTILS = \
+	utils/utils.c \
+	utils/ft_itoh.c
+
+SRC = \
+	$(SRC_CORE) \
+	$(SRC_COMMON) \
+	$(SRC_UTILS)
+
+OBJ = $(SRC:.c=.o)
+
+# ===================== RULES ===================== #
+
+all: $(LIBFT) $(NAME)
+
+$(LIBFT):
+	@make -C $(LIBFT_DIR)
+
+$(NAME): $(OBJ)
+	cp $(LIBFT) $(NAME)
+	$(AR) $(NAME) $(OBJ)
+
+%.o: %.c
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+clean:
+	$(RM) $(OBJ)
+	@make clean -C $(LIBFT_DIR)
+
+fclean: clean
+	$(RM) $(NAME)
+	@make fclean -C $(LIBFT_DIR)
+
+re: fclean all
 
 .PHONY: all clean fclean re

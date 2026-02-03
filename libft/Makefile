@@ -1,7 +1,7 @@
 NAME 	= libft.a
 CC 		= cc
 FLAGS 	= -Wall -Werror -Wextra
-SRCS 	= ft_atoi.c ft_itoa.c ft_putchar_fd.c ft_putnbr_fd.c ft_putstr_fd.c ft_strlen.c ft_toupper.c
+SRCS 	= ft_atoi.c ft_itoa.c ft_putchar_fd.c ft_strlen.c ft_toupper.c ft_tolower.c ft_isdigit.c
 OBJS	= $(SRCS:.c=.o)
 HEAD	= libft.h
 
