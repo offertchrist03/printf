@@ -6,7 +6,7 @@
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 10:32:03 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/03 16:08:41 by mahendri         ###   ########.fr       */
+/*   Updated: 2026/02/03 16:22:26 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,13 @@
 
 static int	in_set(char c)
 {
-	const char	set[30] = "csdiuxXpf\%";
+	const char	set[30] = "csdiuxXpf";
 	int			i;
 
 	i = 0;
 	while (set[i])
 	{
-		if (set[i] == c)
+		if (set[i] == c || set[i] == '%')
 			return (1);
 		i++;
 	}

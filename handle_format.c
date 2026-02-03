@@ -6,7 +6,7 @@
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 12:20:43 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/03 15:33:37 by mahendri         ###   ########.fr       */
+/*   Updated: 2026/02/03 16:23:14 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	handle_format(char specifer, va_list args)
 
 	count = 0;
 	if (specifer == 'c')
-		count = ft_printchar((char)va_arg(args, int), 1);
+		count = ft_printchar((char)va_arg(args, unsigned int), 1);
 	else if (specifer == 's')
 		count = ft_printstr((char *)va_arg(args, char *), 1);
 	else if (specifer == 'd' || specifer == 'i')
@@ -33,6 +33,6 @@ int	handle_format(char specifer, va_list args)
 	else if (specifer == 'p')
 		count = ft_printptr((void *)va_arg(args, void *), 1);
 	else if (specifer == '%')
-		count = ft_printchar('\%', 1);
+		count = ft_printchar('%', 1);
 	return (count);
 }
