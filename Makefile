@@ -6,10 +6,9 @@
 #    By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/03 20:18:14 by mahendri          #+#    #+#              #
-#    Updated: 2026/02/03 21:39:38 by mahendri         ###   ########.fr        #
+#    Updated: 2026/02/04 03:25:40 by mahendri         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
-
 
 NAME        = libftprintf.a
 
@@ -23,8 +22,6 @@ LIBFT_DIR   = libft
 LIBFT       = $(LIBFT_DIR)/libft.a
 
 INCLUDES    = -I. -Ilibft -Icommon -Iutils
-
-# ===================== SOURCES ===================== #
 
 SRC_CORE = \
 	src/ft_printf.c \
@@ -53,8 +50,6 @@ SRC = \
 
 OBJ = $(SRC:.c=.o)
 OBJ_BONUS = $(BONUS:.c=.o)
-
-# ===================== RULES ===================== #
 
 all: $(LIBFT) $(NAME)
 

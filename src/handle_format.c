@@ -24,8 +24,8 @@ int	handle_format(char specifer, va_list args)
 	else if (specifer == 'd' || specifer == 'i')
 		count = ft_printnbr((long)va_arg(args, int), 1);
 	else if (specifer == 'u')
-		count = ft_printnbr_unsigned((unsigned long)va_arg(args,
-					unsigned int), 1);
+		count = ft_printnbr_unsigned((unsigned long)va_arg(args, unsigned int),
+				1);
 	else if (specifer == 'x')
 		count = ft_printhex((unsigned long)va_arg(args, unsigned int), 0, 1);
 	else if (specifer == 'X')

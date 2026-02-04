@@ -27,7 +27,7 @@ static int	in_set(char c)
 	return (0);
 }
 
-static int	do_printf(const char *format, int format_i, va_list	format_arg)
+static int	do_printf(const char *format, int format_i, va_list format_arg)
 {
 	int	count;
 
