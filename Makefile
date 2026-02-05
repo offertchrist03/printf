@@ -6,7 +6,7 @@
 #    By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/03 20:18:14 by mahendri          #+#    #+#              #
-#    Updated: 2026/02/04 03:25:40 by mahendri         ###   ########.fr        #
+#    Updated: 2026/02/05 17:59:37 by mahendri         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,17 +39,12 @@ SRC_UTILS = \
 	utils/utils.c \
 	utils/ft_itoh.c
 
-BONUS = \
-	_bonus/ft_printf.c \
-	_bonus/handle_format.c
-
 SRC = \
 	$(SRC_CORE) \
 	$(SRC_COMMON) \
 	$(SRC_UTILS)
 
 OBJ = $(SRC:.c=.o)
-OBJ_BONUS = $(BONUS:.c=.o)
 
 all: $(LIBFT) $(NAME)
 
@@ -60,15 +55,11 @@ $(NAME): $(OBJ)
 	cp $(LIBFT) $(NAME)
 	$(AR) $(NAME) $(OBJ)
 
-bonus: $(LIBFT) $(OBJ_BONUS)
-	cp $(LIBFT) $(NAME)
-	$(AR) $(NAME) $(OBJ_BONUS)
-
 %.o: %.c
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
-	$(RM) $(OBJ) $(OBJ_BONUS)
+	$(RM) $(OBJ)
 	@make clean -C $(LIBFT_DIR)
 
 fclean: clean
@@ -77,4 +68,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re bonus
+.PHONY: all clean fclean re
