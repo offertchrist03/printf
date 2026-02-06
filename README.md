@@ -16,7 +16,7 @@ ft_printf is a reimplementation of the C standard library function printf(). Thi
 
 ### Prerequisites
 
-- GCC or Clang compiler
+- CC
 - Make
 
 ### Compilation / Build
@@ -43,7 +43,7 @@ Include the header:
 Compile with the library:
 
 ```bash
-gcc your_file.c -L. -lftprintf -o your_program
+cc your_file.c -L. -lftprintf -o your_program
 ```
 
 ### Example Usage

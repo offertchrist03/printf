@@ -6,11 +6,12 @@
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 14:22:30 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/03 20:57:03 by mahendri         ###   ########.fr       */
+/*   Updated: 2026/02/06 13:06:08 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../src/ft_printf.h"
+#include "utils.h"
+#include "../libft/libft.h"
 
 char	*str_uppercase(char *str)
 {

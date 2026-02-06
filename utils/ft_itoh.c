@@ -6,11 +6,11 @@
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 12:45:57 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/03 20:58:26 by mahendri         ###   ########.fr       */
+/*   Updated: 2026/02/06 13:06:36 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../libft/libft.h"
+#include "utils.h"
 
 static int	hex_length(unsigned long num)
 {

@@ -6,11 +6,11 @@
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 14:13:41 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/03 20:58:39 by mahendri         ###   ########.fr       */
+/*   Updated: 2026/02/06 13:07:41 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../src/ft_printf.h"
+#include "common.h"
 
 int	ft_printhex(unsigned long num, int is_uppercase, int fd)
 {
