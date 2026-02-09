@@ -14,9 +14,10 @@
 
 static int	in_set(char c)
 {
-	const char	set[] = "csdiuxXp%";
+	const char	*set;
 	int			i;
 
+	set = "csdiuxXp%";
 	i = 0;
 	while (set[i])
 	{
