@@ -6,27 +6,20 @@
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 12:40:48 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/06 13:07:25 by mahendri         ###   ########.fr       */
+/*   Updated: 2026/02/10 11:10:31 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "common.h"
+#include "ft_printf.h"
 
 int	ft_printnbr(long int num, int fd)
 {
-	int	count;
+	int		count;
+	char	*number;
 
 	count = 0;
-	if (num < 0)
-	{
-		count += ft_printchar('-', fd);
-		num *= -1;
-	}
-	if (num > 9)
-	{
-		count += ft_printnbr((num / 10), fd);
-		num = num % 10;
-	}
-	count += ft_printchar(num + '0', fd);
+	number = ft_itoa(num);
+	count += ft_printstr(number, fd);
+	free(number);
 	return (count);
 }

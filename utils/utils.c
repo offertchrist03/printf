@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "utils.h"
 #include "../libft/libft.h"
+#include "utils.h"
 
 char	*str_uppercase(char *str)
 {

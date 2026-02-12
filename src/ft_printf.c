@@ -6,7 +6,7 @@
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 10:32:03 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/03 20:14:39 by mahendri         ###   ########.fr       */
+/*   Updated: 2026/02/12 13:18:14 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static int	do_printf(const char *format, int format_i, va_list format_arg)
 				format_i += 2;
 				continue ;
 			}
-			else
+			else if (!ft_isprint(format[format_i + 1]))
 			{
 				va_end(format_arg);
 				return (-1);
@@ -61,6 +61,8 @@ int	ft_printf(const char *format, ...)
 	int		count;
 	va_list	format_arg;
 
+	if (!format)
+		return (0);
 	format_i = 0;
 	count = 0;
 	va_start(format_arg, format);

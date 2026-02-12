@@ -6,7 +6,7 @@
 #    By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/03 20:18:14 by mahendri          #+#    #+#              #
-#    Updated: 2026/02/05 17:59:37 by mahendri         ###   ########.fr        #
+#    Updated: 2026/02/12 13:24:56 by mahendri         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,27 +21,25 @@ RM          = rm -f
 LIBFT_DIR   = libft
 LIBFT       = $(LIBFT_DIR)/libft.a
 
-INCLUDES    = -I. -Ilibft -Icommon -Iutils
+INCLUDES    = -I. -Ilibft -Isrc -Iutils
 
 SRC_CORE = \
 	src/ft_printf.c \
-	src/handle_format.c
-
-SRC_COMMON = \
-	common/ft_printchar.c \
-	common/ft_printstr.c \
-	common/ft_printnbr.c \
-	common/ft_printnbr_unsigned.c \
-	common/ft_printhex.c \
-	common/ft_printptr.c
+	src/handle_format.c \
+	src/ft_printchar.c \
+	src/ft_printstr.c \
+	src/ft_printnbr.c \
+	src/ft_printnbr_unsigned.c \
+	src/ft_printhex.c \
+	src/ft_printptr.c
 
 SRC_UTILS = \
 	utils/utils.c \
-	utils/ft_itoh.c
+	utils/ft_itoh.c \
+	utils/ft_itoa_unsigned.c
 
 SRC = \
 	$(SRC_CORE) \
-	$(SRC_COMMON) \
 	$(SRC_UTILS)
 
 OBJ = $(SRC:.c=.o)

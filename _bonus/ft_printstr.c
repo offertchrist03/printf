@@ -1,26 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   common.h                                           :+:      :+:    :+:   */
+/*   ft_printstr.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/02/03 14:30:29 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/06 13:07:39 by mahendri         ###   ########.fr       */
+/*   Created: 2026/02/03 12:37:45 by mahendri          #+#    #+#             */
+/*   Updated: 2026/02/10 11:11:08 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef COMMON_H
-# define COMMON_H
+#include "ft_printf.h"
 
-# include <unistd.h>
-# include "../utils/utils.h"
+int	ft_printstr(char *s, int fd)
+{
+	size_t	i;
+	size_t	len;
+	int		count;
 
-int	ft_printchar(char c, int fd);
-int	ft_printstr(char *s, int fd);
-int	ft_printptr(void *ptr, int fd);
-int	ft_printnbr(long int num, int fd);
-int	ft_printnbr_unsigned(unsigned long num, int fd);
-int	ft_printhex(unsigned long num, int is_uppercase, int fd);
-
-#endif
+	count = 0;
+	if (!s)
+		return (ft_printstr("(null)", fd));
+	i = 0;
+	len = ft_strlen((const char *)s);
+	while (i < len)
+	{
+		count += ft_printchar(s[i], fd);
+		i++;
+	}
+	return (count);
+}

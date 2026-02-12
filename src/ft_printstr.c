@@ -6,12 +6,11 @@
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 12:37:45 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/06 13:07:12 by mahendri         ###   ########.fr       */
+/*   Updated: 2026/02/10 11:11:08 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "common.h"
-#include "../libft/libft.h"
+#include "ft_printf.h"
 
 int	ft_printstr(char *s, int fd)
 {

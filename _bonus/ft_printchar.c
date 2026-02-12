@@ -1,29 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_printhex.c                                      :+:      :+:    :+:   */
+/*   ft_printchar.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/02/03 14:13:41 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/06 13:07:41 by mahendri         ###   ########.fr       */
+/*   Created: 2026/02/03 12:32:46 by mahendri          #+#    #+#             */
+/*   Updated: 2026/02/10 11:11:19 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "common.h"
+#include "ft_printf.h"
 
-int	ft_printhex(unsigned long num, int is_uppercase, int fd)
+int	ft_printchar(char c, int fd)
 {
-	int		count;
-	char	*hex;
-
-	count = 0;
-	hex = ft_itoh(num);
-	if (!hex)
-		return (0);
-	if (is_uppercase)
-		hex = str_uppercase(hex);
-	count += ft_printstr(hex, fd);
-	free(hex);
-	return (count);
+	if (write(fd, &c, 1) == -1)
+		return (-1);
+	return (1);
 }

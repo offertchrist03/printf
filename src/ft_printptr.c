@@ -1,20 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_printchar.c                                     :+:      :+:    :+:   */
+/*   ft_printptr.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/02/03 12:32:46 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/06 13:04:20 by mahendri         ###   ########.fr       */
+/*   Created: 2026/02/03 14:55:59 by mahendri          #+#    #+#             */
+/*   Updated: 2026/02/10 11:10:31 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "common.h"
+#include "ft_printf.h"
 
-int	ft_printchar(char c, int fd)
+int	ft_printptr(void *ptr, int fd)
 {
-	if (write(fd, &c, 1) == -1)
-		return (-1);
-	return (1);
+	int				count;
+	unsigned long	addr;
+	char			*buff_addr;
+
+	count = 0;
+	if (!ptr)
+		return (ft_printstr("(nil)", fd));
+	count += ft_printstr("0x", fd);
+	addr = (unsigned long)ptr;
+	buff_addr = ft_itoh(addr);
+	if (!buff_addr)
+		return (count);
+	count += ft_printstr(buff_addr, fd);
+	free(buff_addr);
+	return (count);
 }
