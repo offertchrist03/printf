@@ -78,7 +78,7 @@ int main(void)
 
 ### Project-Specific Tools
 
-- [Francinette, by Prashant-Bharaj](https://github.com/Prashant-Bharaj/francinette)
+- [Francinette (tester), by Prashant-Bharaj](https://github.com/Prashant-Bharaj/francinette)
 
 ### AI Usage in This Project
 
