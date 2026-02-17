@@ -6,18 +6,16 @@
 /*   By: mahendri <mahendri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 10:32:03 by mahendri          #+#    #+#             */
-/*   Updated: 2026/02/12 13:18:14 by mahendri         ###   ########.fr       */
+/*   Updated: 2026/02/17 09:27:18 by mahendri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	in_set(char c)
+static int	in_set(char c, const char	*set)
 {
-	const char	*set;
 	int			i;
 
-	set = "csdiuxXp%";
 	i = 0;
 	while (set[i])
 	{
@@ -37,7 +35,8 @@ static int	do_printf(const char *format, int format_i, va_list format_arg)
 	{
 		if (format[format_i] == '%')
 		{
-			if (format[format_i + 1] && in_set(format[format_i + 1]))
+			if (format[format_i + 1]
+				&& in_set(format[format_i + 1], "csdiuxXp%"))
 			{
 				count += handle_format(format[format_i + 1], format_arg);
 				format_i += 2;
@@ -62,13 +61,16 @@ int	ft_printf(const char *format, ...)
 	va_list	format_arg;
 
 	if (!format)
-		return (0);
+		return (-1);
 	format_i = 0;
 	count = 0;
 	va_start(format_arg, format);
 	count += do_printf(format, format_i, format_arg);
 	if (count == -1)
+	{
+		va_end(format_arg);
 		return (-1);
+	}
 	va_end(format_arg);
 	return (count);
 }

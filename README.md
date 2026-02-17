@@ -6,10 +6,10 @@ _This project has been created as part of the 42 curriculum by mahendri._
 
 ft_printf is a reimplementation of the C standard library function printf(). This project recreates printf's core functionality, handling various format specifiers and variable arguments without implementing buffer management.
 
-## NB
+### NB
 
 - Buffer management is not implemented
-- Only specified conversion specifiers are supported
+- Only specified conversion specifiers are supported ( c s d i u x X p % )
 - The library must be created using the ar command (libtool is forbidden)
 
 ## Instructions
@@ -37,7 +37,7 @@ make
 Include the header:
 
 ```c
-#include "ft_printf.h"
+#include "src/ft_printf.h"
 ```
 
 Compile with the library:
@@ -49,7 +49,7 @@ cc your_file.c -L. -lftprintf -o your_program
 ### Example Usage
 
 ```c
-#include "ft_printf.h"
+#include "src/ft_printf.h"
 
 int main(void)
 {
@@ -104,4 +104,5 @@ Learning variadic argument promotion, type safety with va_arg, and hexadecimal c
 - **Decimal:** Recursive division by 10 - naturally prints most significant digit first
 - **Hexadecimal:** Division by 16 with lookup table - O(log₁₆ n) conversion time
 
-**Design Choice:** Prioritized simplicity and correctness over maximum performance, appropriate for educational context and typical printf usage patterns.
+**Design Choice:** </br>
+Prioritized simplicity and correctness over maximum performance, appropriate for educational context and typical printf usage patterns.
